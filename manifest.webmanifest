@@ -1,17 +1,38 @@
 {
+ "id": "/edki-farmakognoziya/",
  "name": "Фармакогнозія ВМІ. Марченко",
  "short_name": "Фармакогнозія ВМІ",
  "description": "Посібники у схемах, комікси й контрольне тестування з фармакогнозії — Волинський медичний інститут",
  "lang": "uk",
+ "dir": "ltr",
  "start_url": "/edki-farmakognoziya/?source=app",
  "scope": "/edki-farmakognoziya/",
  "display": "standalone",
+ "display_override": ["standalone", "minimal-ui"],
  "orientation": "portrait",
  "background_color": "#f4f6f8",
  "theme_color": "#1d6a5a",
+ "categories": ["education", "medical", "books"],
  "icons": [
-  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
   {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "screenshots": [
+  {"src": "screenshot-1.png", "sizes": "540x1080", "type": "image/png", "form_factor": "narrow",
+   "label": "Головна сторінка застосунку"},
+  {"src": "screenshot-2.png", "sizes": "540x1080", "type": "image/png", "form_factor": "narrow",
+   "label": "Зміст посібника «Фармакогнозія у схемах», 3 семестр"}
+ ],
+ "shortcuts": [
+  {"name": "Фармакогнозія у схемах, 3 семестр", "short_name": "Посібник",
+   "url": "/edki-farmakognoziya/3sem/fg3_index.html",
+   "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+  {"name": "Фармакогнозія в коміксах (3)", "short_name": "Комікси",
+   "url": "/edki-farmakognoziya/3sem/comics_index.html",
+   "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+  {"name": "Контрольне тестування", "short_name": "Тест",
+   "url": "/edki-farmakognoziya/test.html",
+   "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
  ]
 }
