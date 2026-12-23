@@ -48,7 +48,9 @@ input:focus{outline:2px solid var(--navy);outline-offset:1px}
 .res{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .res:last-child{border:0}.res .t{font-size:14px}.res .m{font-size:12px;color:var(--soft)}.res .p{font-weight:800;font-size:16px;text-align:right}
 .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;background:#fdecec;color:var(--red)}
-#install{display:none}
+#install{display:none;border-left:5px solid var(--navy)}
+.st{margin:0;padding-left:20px;font-size:13.5px;color:var(--ink)}
+.st li{margin:5px 0}
 footer{font-size:12px;color:var(--soft);text-align:center;margin-top:24px}
 footer a{color:var(--navy)}
 </style>
@@ -78,6 +80,7 @@ footer a{color:var(--navy)}
 
   <footer>
     <p id="upd"></p>
+    <p id="swnote" class="hint"></p>
     <p>Розробник: Марченко А. І. · Волинський медичний інститут</p>
     <p><a href="/">Цифрова Фармакологія ВМІ →</a></p>
   </footer>
@@ -98,13 +101,36 @@ $('nm').addEventListener('change',saveMe);$('gr').addEventListener('change',save
 /* --- встановлення --- */
 var deferred=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;showInstall();});
-function showInstall(){if(standalone)return;var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);$('install').style.display='block';
-  if(deferred){$('installTxt').innerHTML='<p class="hint" style="margin:0 0 8px">Застосунок з’явиться на головному екрані й відкриватиме посібники на весь екран.</p><button class="btn p" id="instBtn">⬇ Встановити</button>';
-    $('instBtn').onclick=function(){deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('install').style.display='none';});};}
-  else if(ios){$('installTxt').innerHTML='<p class="hint" style="margin:0">Відкрийте цю сторінку в <b>Safari</b>, натисніть <b>«Поділитися»</b> (квадрат зі стрілкою) → <b>«На початковий екран»</b> → <b>«Додати»</b>.</p>';}
-  else{$('installTxt').innerHTML='<p class="hint" style="margin:0">У меню браузера Chrome (⋮) оберіть <b>«Установити застосунок»</b> або <b>«Додати на головний екран»</b>.</p>';}}
-if(!standalone)setTimeout(showInstall,1200);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+window.addEventListener('appinstalled',function(){$('install').style.display='none';});
+function steps(){
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1);
+  if(ios)return '<ol class="st"><li>Відкрийте цю сторінку в браузері <b>Safari</b>.</li>'+
+    '<li>Натисніть <b>«Поділитися»</b> — квадрат зі стрілкою вгору внизу екрана.</li>'+
+    '<li>Прокрутіть список і оберіть <b>«На початковий екран»</b>.</li>'+
+    '<li>Натисніть <b>«Додати»</b> — іконка з’явиться серед застосунків.</li></ol>';
+  return '<ol class="st"><li>Натисніть <b>⋮</b> — три крапки вгорі праворуч у Chrome.</li>'+
+    '<li>Оберіть <b>«Додати на головний екран»</b> або <b>«Установити застосунок»</b>.</li>'+
+    '<li>Підтвердіть кнопкою <b>«Установити»</b>.</li></ol>';
+}
+function showInstall(){
+  if(standalone)return;
+  $('install').style.display='block';
+  var h='';
+  if(deferred){
+    h='<p class="hint" style="margin:0 0 10px">Застосунок з’явиться на головному екрані й відкриватиме посібники на весь екран, без адресного рядка.</p>'+
+      '<button class="btn p" id="instBtn">⬇ Встановити застосунок</button>';
+  }else{
+    h='<p class="hint" style="margin:0 0 10px">Застосунок відкриватиметься з головного екрана на весь екран, без адресного рядка.</p>'+
+      '<button class="btn p" id="howBtn">📲 Як встановити</button><div id="howTxt" style="display:none">'+steps()+
+      '<p class="hint">Якщо на телефоні вже встановлено застосунок <b>«Фарма ВМІ»</b>, Chrome може не пропонувати встановити цей окремо: тоді допоможе саме пункт меню <b>«Додати на головний екран»</b>.</p></div>';
+  }
+  $('installTxt').innerHTML=h;
+  if($('instBtn'))$('instBtn').onclick=function(){deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('install').style.display='none';});};
+  if($('howBtn'))$('howBtn').onclick=function(){var d=$('howTxt');var on=d.style.display!=='none';d.style.display=on?'none':'block';this.textContent=on?'📲 Як встановити':'📲 Приховати';};
+}
+if(!standalone)setTimeout(showInstall,900);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(function(){},function(e){
+  var el=$('swnote'); if(el){el.textContent='Офлайн-режим недоступний у цьому браузері.';}});
 
 /* --- перелік ресурсів --- */
 var DATA=null,tab=ls('fgvmi:tab')||'sch';

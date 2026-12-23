@@ -1,6 +1,6 @@
 /* Service worker застосунку «Фармакогнозія ВМІ. Марченко»:
    зберігає головну сторінку для швидкого запуску; посібники, комікси й тести — завжди з мережі */
-var C = 'fgvmi-hub-v2',
+var C = 'fgvmi-hub-v3',
     B = '/edki-farmakognoziya/',
     SHELL = [B, B + 'index.html', B + 'resources.json', B + 'manifest.webmanifest',
              B + 'icon-192.png', B + 'icon-512.png', B + 'apple-touch-icon.png'];
